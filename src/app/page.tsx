@@ -51,7 +51,10 @@ export default function Home() {
               height={32}
               className="rounded"
             />
-            <h1 className="text-2xl font-bold">FlowFund</h1>
+            <h1 className="text-2xl font-bold">
+              <span className="text-slate-800">Flow</span>
+              <span className="text-teal-500">Fund</span>
+            </h1>
           </div>
           <div className="flex items-center gap-2">
             {hasData && (

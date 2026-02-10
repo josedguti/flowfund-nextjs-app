@@ -1,9 +1,17 @@
-'use client';
+"use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { generateDailyTimeline } from '@/lib/calculations/daily-budget';
-import { formatCurrency } from '@/lib/calculations/cashflow';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import { generateDailyTimeline } from "@/lib/calculations/daily-budget";
+import { formatCurrency } from "@/lib/calculations/cashflow";
 
 interface TimelineGraphProps {
   discretionaryIncome: number;
@@ -34,7 +42,7 @@ export function TimelineGraph({ discretionaryIncome }: TimelineGraphProps) {
         <ResponsiveContainer width="100%" height={300}>
           <AreaChart
             data={timeline}
-            margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+            margin={{ top: 10, right: 30, left: 0, bottom: 20 }}
           >
             <defs>
               <linearGradient id="colorMoneyLeft" x1="0" y1="0" x2="0" y2="1">
@@ -45,19 +53,26 @@ export function TimelineGraph({ discretionaryIncome }: TimelineGraphProps) {
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis
               dataKey="day"
-              label={{ value: 'Day of Month', position: 'insideBottom', offset: -5 }}
+              label={{
+                value: "Day of Month",
+                position: "insideBottom",
+                offset: -15,
+              }}
             />
             <YAxis
               tickFormatter={(value) =>
-                new Intl.NumberFormat('en-US', {
-                  style: 'currency',
-                  currency: 'USD',
-                  notation: 'compact',
+                new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                  notation: "compact",
                 }).format(value)
               }
             />
             <Tooltip
-              formatter={(value) => [formatCurrency(value as number), 'Money Left']}
+              formatter={(value) => [
+                formatCurrency(value as number),
+                "Money Left",
+              ]}
               labelFormatter={(label) => `Day ${label}`}
             />
             <Area

@@ -34,7 +34,7 @@ export function IncomeForm({ onSuccess }: IncomeFormProps) {
     resolver: zodResolver(incomeSchema) as any,
     defaultValues: {
       source: '',
-      amount: 0,
+      amount: undefined,
       frequency: 'monthly',
       startDate: new Date().toISOString().split('T')[0],
       isActive: true,
@@ -77,7 +77,8 @@ export function IncomeForm({ onSuccess }: IncomeFormProps) {
                   step="0.01"
                   placeholder="0.00"
                   {...field}
-                  onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                  value={field.value ?? ''}
+                  onChange={(e) => field.onChange(parseFloat(e.target.value) || undefined)}
                 />
               </FormControl>
               <FormMessage />

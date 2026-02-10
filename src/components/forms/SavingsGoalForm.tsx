@@ -34,10 +34,11 @@ export function SavingsGoalForm({ onSuccess }: SavingsGoalFormProps) {
     resolver: zodResolver(savingsGoalSchema) as any,
     defaultValues: {
       name: '',
-      targetAmount: 0,
-      currentAmount: 0,
-      monthlyContribution: 0,
+      targetAmount: undefined,
+      currentAmount: undefined,
+      monthlyContribution: undefined,
       priority: 'medium',
+      targetDate: '',
     },
   });
 
@@ -77,7 +78,8 @@ export function SavingsGoalForm({ onSuccess }: SavingsGoalFormProps) {
                   step="0.01"
                   placeholder="0.00"
                   {...field}
-                  onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                  value={field.value ?? ''}
+                  onChange={(e) => field.onChange(parseFloat(e.target.value) || undefined)}
                 />
               </FormControl>
               <FormMessage />
@@ -97,7 +99,8 @@ export function SavingsGoalForm({ onSuccess }: SavingsGoalFormProps) {
                   step="0.01"
                   placeholder="0.00"
                   {...field}
-                  onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                  value={field.value ?? ''}
+                  onChange={(e) => field.onChange(parseFloat(e.target.value) || undefined)}
                 />
               </FormControl>
               <FormMessage />
@@ -117,7 +120,8 @@ export function SavingsGoalForm({ onSuccess }: SavingsGoalFormProps) {
                   step="0.01"
                   placeholder="0.00"
                   {...field}
-                  onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                  value={field.value ?? ''}
+                  onChange={(e) => field.onChange(parseFloat(e.target.value) || undefined)}
                 />
               </FormControl>
               <FormMessage />
@@ -155,7 +159,7 @@ export function SavingsGoalForm({ onSuccess }: SavingsGoalFormProps) {
             <FormItem>
               <FormLabel>Target Date (Optional)</FormLabel>
               <FormControl>
-                <Input type="date" {...field} />
+                <Input type="date" {...field} value={field.value || ''} />
               </FormControl>
               <FormMessage />
             </FormItem>

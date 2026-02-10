@@ -34,7 +34,7 @@ export function ExpenseForm({ onSuccess }: ExpenseFormProps) {
     resolver: zodResolver(expenseSchema) as any,
     defaultValues: {
       name: '',
-      amount: 0,
+      amount: undefined,
       category: 'other',
       type: 'fixed',
       frequency: 'monthly',
@@ -78,7 +78,8 @@ export function ExpenseForm({ onSuccess }: ExpenseFormProps) {
                   step="0.01"
                   placeholder="0.00"
                   {...field}
-                  onChange={(e) => field.onChange(parseFloat(e.target.value) || 0)}
+                  value={field.value ?? ''}
+                  onChange={(e) => field.onChange(parseFloat(e.target.value) || undefined)}
                 />
               </FormControl>
               <FormMessage />
